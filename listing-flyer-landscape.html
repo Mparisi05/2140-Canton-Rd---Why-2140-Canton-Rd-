@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2140 Canton Road - Listing Pamphlet</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --charcoal: #25282a;
+            --slate: #5b6770;
+            --light-gray: #c1c6c8;
+            --blue: #0057b8;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: 'Karla', sans-serif;
+            color: var(--charcoal);
+            line-height: 1.6;
+            background: #e0e0e0;
+        }
+
+        .page {
+            width: 11in;
+            height: 8.5in;
+            margin: 0.25in auto;
+            background: var(--white);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            padding: 0.45in;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        /* ==================== HEADER ==================== */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 0.25in;
+            padding-bottom: 0.12in;
+            border-bottom: 3px solid var(--blue);
+        }
+
+        .property-title h1 {
+            font-size: 26px;
+            font-weight: 700;
+            color: var(--charcoal);
+            margin-bottom: 2px;
+        }
+
+        .property-title .address {
+            font-size: 15px;
+            color: var(--slate);
+            font-weight: 500;
+        }
+
+        .logo-placeholder {
+            font-size: 11px;
+            color: var(--slate);
+            text-align: right;
+        }
+
+        /* ==================== HERO SECTION ==================== */
+        .hero-section {
+            background: linear-gradient(135deg, var(--charcoal) 0%, #3a3f42 100%);
+            color: var(--white);
+            padding: 0.32in 0.38in;
+            margin-bottom: 0.25in;
+            border-radius: 4px;
+        }
+
+        .hero-section h2 {
+            font-size: 26px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            line-height: 1.2;
+        }
+
+        .hero-section p {
+            font-size: 14px;
+            color: var(--light-gray);
+            line-height: 1.65;
+            max-width: 90%;
+        }
+
+        /* ==================== STATS ROW ==================== */
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.2in;
+            margin-bottom: 0.25in;
+        }
+
+        .stat-box {
+            background: var(--white);
+            border: 2px solid var(--blue);
+            border-radius: 4px;
+            padding: 0.18in 0.15in;
+            text-align: center;
+        }
+
+        .stat-box .number {
+            font-size: 30px;
+            font-weight: 700;
+            color: var(--blue);
+            line-height: 1;
+        }
+
+        .stat-box .label {
+            font-size: 11px;
+            color: var(--slate);
+            margin-top: 5px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* ==================== CONTENT GRID ==================== */
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.35in;
+            flex: 1;
+        }
+
+        .content-section h3 {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--blue);
+            margin-bottom: 12px;
+            padding-bottom: 6px;
+            border-bottom: 2px solid var(--light-gray);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .content-section p {
+            font-size: 13px;
+            color: var(--charcoal);
+            margin-bottom: 10px;
+            line-height: 1.55;
+        }
+
+        .highlight-list {
+            list-style: none;
+        }
+
+        .highlight-list li {
+            font-size: 13px;
+            padding: 9px 0;
+            padding-left: 22px;
+            position: relative;
+            border-bottom: 1px solid #eee;
+        }
+
+        .highlight-list li:last-child {
+            border-bottom: none;
+        }
+
+        .highlight-list li::before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: var(--blue);
+            font-weight: 700;
+        }
+
+        .callout-box {
+            background: #f8f9fa;
+            border-left: 4px solid var(--blue);
+            padding: 14px;
+            margin-top: 14px;
+        }
+
+        .callout-box p {
+            font-size: 13px;
+            font-style: italic;
+            color: var(--slate);
+            margin: 0;
+        }
+
+        /* ==================== PAGE 2 ==================== */
+        .page-2-header {
+            margin-bottom: 0.2in;
+            padding-bottom: 0.12in;
+            border-bottom: 3px solid var(--blue);
+        }
+
+        .page-2-header h2 {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--charcoal);
+        }
+
+        .page-2-content {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 0.35in;
+            flex: 1;
+        }
+
+        .map-section {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .map-container {
+            flex: 1;
+        }
+
+        .map-container img {
+            width: 100%;
+            height: auto;
+            max-height: 4.2in;
+            object-fit: cover;
+            border-radius: 4px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .map-caption {
+            font-size: 11px;
+            color: var(--slate);
+            margin-top: 8px;
+            font-style: italic;
+        }
+
+        .growth-cards {
+            display: flex;
+            gap: 10px;
+            margin-top: 16px;
+        }
+
+        .growth-card {
+            flex: 1;
+            padding: 12px 10px;
+            border-radius: 4px;
+            text-align: center;
+        }
+
+        .growth-card.high {
+            background: #00695c;
+            color: white;
+        }
+
+        .growth-card.medium {
+            background: #0097a7;
+            color: white;
+        }
+
+        .growth-card.steady {
+            background: #b2dfdb;
+            color: var(--charcoal);
+        }
+
+        .growth-card .rate {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 3px;
+        }
+
+        .growth-card .areas {
+            font-size: 10px;
+            line-height: 1.35;
+        }
+
+        .bottom-line-section {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .bottom-line {
+            background: var(--charcoal);
+            color: var(--white);
+            padding: 0.28in;
+            border-radius: 4px;
+            flex: 1;
+        }
+
+        .bottom-line h3 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--white);
+        }
+
+        .bottom-line p {
+            font-size: 13px;
+            color: var(--light-gray);
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+
+        .bottom-line p:last-of-type {
+            margin-bottom: 0;
+        }
+
+        .contact-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            padding-top: 0.18in;
+            margin-top: auto;
+        }
+
+        .contact-info {
+            font-size: 13px;
+            color: var(--slate);
+        }
+
+        .contact-info strong {
+            color: var(--charcoal);
+        }
+
+        .disclaimer {
+            font-size: 9px;
+            color: var(--slate);
+            max-width: 55%;
+            text-align: right;
+            line-height: 1.35;
+        }
+
+        .page-number {
+            position: absolute;
+            bottom: 0.3in;
+            right: 0.45in;
+            font-size: 10px;
+            color: var(--light-gray);
+        }
+
+        @media print {
+            body {
+                background: white;
+            }
+            .page {
+                box-shadow: none;
+                margin: 0;
+                page-break-after: always;
+            }
+        }
+
+        @page {
+            size: 11in 8.5in landscape;
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- PAGE 1 -->
+    <div class="page">
+        <div class="header">
+            <div class="property-title">
+                <h1>Owner-User Opportunity</h1>
+                <div class="address">2140 Canton Road · Marietta, GA</div>
+            </div>
+            <div class="logo-placeholder">
+                [IREP LOGO]
+            </div>
+        </div>
+
+        <div class="hero-section">
+            <h2>A Rare Opportunity in a Market With Almost None</h2>
+            <p>This property represents the <strong>only building of its kind</strong> between here and Piedmont Road that will come to market within the foreseeable cycle. Of the three comparable properties in the 9,000 to 20,000 SF range across this corridor, all are occupied by long-term users with no plans to relocate. When scarcity defines the market, waiting is a losing strategy.</p>
+        </div>
+
+        <div class="stats-row">
+            <div class="stat-box">
+                <div class="number">955K</div>
+                <div class="label">Residents Within 15-Min Drive</div>
+            </div>
+            <div class="stat-box">
+                <div class="number">$105K</div>
+                <div class="label">Median Income (2x State Avg)</div>
+            </div>
+            <div class="stat-box">
+                <div class="number">26,600</div>
+                <div class="label">Vehicles Per Day</div>
+            </div>
+        </div>
+
+        <div class="content-grid">
+            <div class="content-section">
+                <h3>Property Advantages</h3>
+                <ul class="highlight-list">
+                    <li><strong>Clearspan construction</strong> — No interior columns dictating your layout. Configure for warehouse, showroom, service, office, or any combination.</li>
+                    <li><strong>Multi-building setup</strong> — Occupy what you need, lease the balance. Let tenants offset your carrying costs while you grow.</li>
+                    <li><strong>Minimal restrictions</strong> — Not adjacent to residential means reduced setback and screening requirements.</li>
+                    <li><strong>Prime visibility</strong> — 26,600 daily vehicle count delivers consistent, effortless exposure.</li>
+                </ul>
+            </div>
+
+            <div class="content-section">
+                <h3>Built for Flexibility</h3>
+                <p>This property accommodates virtually any use case: warehousing, showroom, service operations, flex space, or professional office—and allows you to reconfigure as your business evolves.</p>
+                
+                <p>The multi-building configuration opens a door many owner-users overlook: <strong>income potential</strong>. Occupy what you need today and expand into your own space on your own timeline.</p>
+
+                <div class="callout-box">
+                    <p>"Properties like this don't come to market often because owners hold them. The combination of scarcity, flexibility, and a fast-growing trade area creates a rare alignment."</p>
+                </div>
+            </div>
+        </div>
+        <span class="page-number">1 / 2</span>
+    </div>
+
+    <!-- PAGE 2 -->
+    <div class="page">
+        <div class="page-2-header">
+            <h2>Market Growth Analysis</h2>
+        </div>
+
+        <div class="page-2-content">
+            <div class="map-section">
+                <div class="map-container">
+                    <img src="market-growth-map.png" alt="Population Growth Map 2023-2028">
+                </div>
+                <div class="map-caption">Projected Population Growth 2023–2028 | 15-Minute Drive Time from Subject Property</div>
+
+                <div class="growth-cards">
+                    <div class="growth-card high">
+                        <div class="rate">&gt;10%</div>
+                        <div class="areas">Acworth<br>Vinings / Battery</div>
+                    </div>
+                    <div class="growth-card medium">
+                        <div class="rate">5–10%</div>
+                        <div class="areas">Immediate Area<br>Woodstock · W. Marietta · Smyrna</div>
+                    </div>
+                    <div class="growth-card steady">
+                        <div class="rate">2–5%</div>
+                        <div class="areas">Kennesaw · East Cobb<br>I-75 Corridor</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bottom-line-section">
+                <div class="bottom-line">
+                    <h3>The Bottom Line</h3>
+                    <p>The Northwest Atlanta corridor isn't just growing—it's accelerating. Within a 15-minute drive, you'll reach nearly <strong>955,000 residents</strong> with a median household income of <strong>$105,000</strong>—double the state average.</p>
+                    <p>This is a high-earning customer base, workforce, and service area that continues to expand year over year. This isn't speculative growth. It's happening now, and it's compounding.</p>
+                    <p style="margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--slate);">For the right buyer, this isn't just a building—it's a long-term position in one of Metro Atlanta's strongest growth corridors.</p>
+                </div>
+
+                <div class="contact-footer">
+                    <div class="contact-info">
+                        <strong>Matt</strong> · Industry Real Estate Partners<br>
+                        [Phone] · [Email]
+                    </div>
+                    <div class="disclaimer">
+                        Information contained herein is from sources deemed reliable but is not guaranteed. Buyer to verify all information independently.
+                    </div>
+                </div>
+            </div>
+        </div>
+        <span class="page-number">2 / 2</span>
+    </div>
+</body>
+</html>
